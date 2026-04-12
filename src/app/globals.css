@@ -3,8 +3,8 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --accent: #67b2b7;
-  --accent-light: rgba(103, 178, 183, 0.08);
+  --accent: #0c7dfb;
+  --accent-light: rgba(12, 125, 251, 0.08);
   --muted: #6b7280;
   --border: #e5e7eb;
   --card: #f9fafb;
@@ -35,4 +35,42 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+@keyframes pixel-flicker {
+  0%, 55%, 100% { opacity: 1; }
+  60%, 68% { opacity: 0.15; }
+  72%, 80% { opacity: 0.6; }
+}
+
+@keyframes dissolve-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dissolve-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes caret-blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+@keyframes pixel-reveal {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  35% { opacity: 0.15; }
+  50% { opacity: 1; }
+  60% { opacity: 0.4; }
+  75% { opacity: 1; }
+  85% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+@keyframes pixel-flicker-alt {
+  0%, 55%, 100% { opacity: 0; }
+  60%, 68% { opacity: 0.9; }
+  72%, 80% { opacity: 0.4; }
 }

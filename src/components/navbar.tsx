@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const links = [
+  { href: "/", label: "Home" },
   { href: "/start-here", label: "Start Here" },
   { href: "/research-areas", label: "Research Areas" },
   { href: "/pathways", label: "Pathways" },
@@ -19,24 +20,18 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-white/20 backdrop-blur-md">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-        <Link
-          href="/"
-          className="text-lg font-semibold tracking-tight"
-        >
-          Getting Started in Digital Minds
-        </Link>
+      <nav className="grid h-16 grid-cols-2 items-center">
+        <div />
 
-        {/* Desktop nav */}
-        <ul className="hidden gap-8 lg:flex">
+        {/* Desktop nav — lives in the right half so the leftmost link sits
+            flush with the 50% viewport line where the hero animation begins. */}
+        <ul className="hidden items-center gap-6 pl-8 pr-6 lg:flex lg:gap-8 lg:pl-8 lg:pr-12">
           {links.map(({ href, label }) => (
             <li key={href}>
               <Link
                 href={href}
-                className={`text-sm transition-colors hover:text-accent ${
-                  pathname === href
-                    ? "text-foreground font-medium"
-                    : "text-muted"
+                className={`text-sm text-[#0c7dfb] transition-opacity hover:opacity-70 ${
+                  pathname === href ? "font-semibold" : ""
                 }`}
               >
                 {label}
@@ -47,7 +42,7 @@ export function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="lg:hidden text-muted"
+          className="justify-self-end pr-6 text-[#0c7dfb] lg:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
         >

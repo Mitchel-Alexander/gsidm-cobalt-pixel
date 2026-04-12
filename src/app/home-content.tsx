@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animate";
-import { NetworkCanvas } from "@/components/network-canvas";
+import { CellularCanvas } from "@/components/cellular-canvas";
 
 const sections = [
   {
@@ -41,122 +41,212 @@ export function HomeContent() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        {/* Animated network background */}
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[#67b2b7]" />
-          <NetworkCanvas
-            nodeCount={130}
-            connectionDistance={160}
-            parallaxStrength={0.3}
-            repulseStrength={0.25}
-          />
-
-        </div>
-
-        <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-6xl flex-col justify-center px-6">
-          <FadeIn>
-            <p className="text-sm font-medium uppercase tracking-widest text-white/80">
-              PRISM-CDM
-            </p>
-          </FadeIn>
-          <FadeIn delay={0.1}>
-            <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
+      <section
+        className="grid"
+        style={{
+          height: "calc(100vh - 4rem)",
+          gridTemplateColumns: "1fr 1fr",
+        }}
+      >
+        {/* Text block — left half, solid white */}
+        <div className="flex items-start bg-white pt-[8vh]">
+          <div className="w-full px-8 sm:px-12 lg:px-16">
+            <h1 className="max-w-xl text-4xl font-semibold leading-tight tracking-tight text-[#0c7dfb] sm:text-5xl lg:text-6xl">
               Getting Started in Digital Minds
             </h1>
-          </FadeIn>
-          <FadeIn delay={0.2}>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/80">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#0c7dfb]/80">
               A guide for newcomers to the field of AI consciousness, AI welfare,
               and digital minds research. Whether you come from philosophy,
               neuroscience, computer science, law, or policy, this resource will
               help you find your way in.
             </p>
-          </FadeIn>
+            <a
+                href="#explore"
+                className="group mt-10 inline-flex items-center gap-3 text-lg font-medium uppercase tracking-widest text-[#0c7dfb]"
+              >
+                Explore
+                <svg
+                  width="28"
+                  height="16"
+                  viewBox="0 0 7 4"
+                  shapeRendering="crispEdges"
+                  aria-hidden="true"
+                >
+                  {[
+                    [0, 0], [6, 0],
+                    [1, 1], [5, 1],
+                    [2, 2], [4, 2],
+                    [3, 3],
+                  ].map(([x, y], i) => (
+                    <rect
+                      key={`${x}-${y}`}
+                      x={x}
+                      y={y}
+                      width={1}
+                      height={1}
+                      fill="#0c7dfb"
+                      className="group-hover:[animation:pixel-flicker_0.9s_1]"
+                      style={{ animationDelay: `${i * 0.08}s` }}
+                    />
+                  ))}
+                  {[
+                    [0, 3], [6, 3],
+                    [1, 2], [5, 2],
+                    [2, 1], [4, 1],
+                    [3, 0],
+                  ].map(([x, y], i) => (
+                    <rect
+                      key={`alt-${x}-${y}`}
+                      x={x}
+                      y={y}
+                      width={1}
+                      height={1}
+                      fill="#0c7dfb"
+                      opacity={0}
+                      className="group-hover:[animation:pixel-flicker-alt_0.9s_1]"
+                      style={{ animationDelay: `${i * 0.08}s` }}
+                    />
+                  ))}
+                </svg>
+              </a>
+          </div>
+        </div>
+
+        {/* Animated network — right half, clipped to triangle */}
+        <div
+          className="relative overflow-hidden bg-white"
+          style={{ clipPath: "polygon(0% 100%, 100% 100%, 100% 0%)" }}
+        >
+          <CellularCanvas
+            cellSize={8}
+            background="#ffffff"
+            foreground="#0c7dfb"
+            speed={0.5}
+            preset={1}
+          />
         </div>
       </section>
 
       {/* Section rows */}
-      <section className="bg-background">
-        <div className="mx-auto max-w-6xl px-6">
-          <FadeIn>
-            <h2 className="pb-4 pt-8 text-lg font-medium uppercase tracking-widest text-muted">
-              Explore
-            </h2>
-          </FadeIn>
-          <StaggerContainer className="divide-y divide-border border-t border-border">
+      <section
+        id="explore"
+        className="scroll-mt-16 grid bg-background"
+        style={{
+          minHeight: "calc(100vh - 4rem)",
+          gridTemplateColumns: "1fr 1fr",
+        }}
+      >
+        <div className="flex items-center bg-white px-8 sm:px-12 lg:px-16">
+          <StaggerContainer className="w-full divide-y divide-border border-y border-border">
             {sections.map((section) => (
               <StaggerItem key={section.title}>
                 <Link
                   href={section.href}
-                  className="group flex items-center gap-8 py-14 pr-4 -mx-4 px-4 rounded-2xl transition-all duration-200 hover:bg-white/60 hover:backdrop-blur-sm hover:shadow-[0_0_0_1px_rgba(13,148,136,0.1),0_4px_16px_rgba(0,0,0,0.04)] active:scale-[0.995] active:bg-white/80 sm:gap-12"
+                  className="group flex items-center gap-6 py-8 pr-4 -mx-4 px-4 sm:gap-8"
                 >
                   <div className="flex-1 min-w-0">
-                    <h3 className="text-2xl font-semibold group-hover:text-accent transition-colors sm:text-3xl">
+                    <h3 className="text-xl font-semibold text-[#0c7dfb] sm:text-2xl">
                       {section.title}
                     </h3>
-                    <p className="mt-3 text-lg leading-relaxed text-muted">
+                    <p className="mt-2 text-base leading-relaxed text-[#0c7dfb]/70">
                       {section.description}
                     </p>
                   </div>
                   <svg
-                    width="30"
-                    height="30"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    className="shrink-0 text-border group-hover:translate-x-1 transition-all"
-                    style={{
-                      filter:
-                        "drop-shadow(1px 1px 0px rgba(255,255,255,0.9)) drop-shadow(-0.5px -0.5px 0px rgba(0,0,0,0.08))",
-                    }}
+                    width="14"
+                    height="24"
+                    viewBox="0 0 4 7"
+                    shapeRendering="crispEdges"
+                    aria-hidden="true"
+                    className="shrink-0 group-hover:translate-x-1 transition-transform"
                   >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M7.5 5l5 5-5 5"
-                    />
+                    {[
+                      [0, 0], [0, 6],
+                      [1, 1], [1, 5],
+                      [2, 2], [2, 4],
+                      [3, 3],
+                    ].map(([x, y], i) => (
+                      <rect
+                        key={`${x}-${y}`}
+                        x={x}
+                        y={y}
+                        width={1}
+                        height={1}
+                        fill="#0c7dfb"
+                        className="group-hover:[animation:pixel-flicker_0.9s_1]"
+                        style={{ animationDelay: `${i * 0.08}s` }}
+                      />
+                    ))}
+                    {[
+                      [3, 0], [3, 6],
+                      [2, 1], [2, 5],
+                      [1, 2], [1, 4],
+                      [0, 3],
+                    ].map(([x, y], i) => (
+                      <rect
+                        key={`alt-${x}-${y}`}
+                        x={x}
+                        y={y}
+                        width={1}
+                        height={1}
+                        fill="#0c7dfb"
+                        opacity={0}
+                        className="group-hover:[animation:pixel-flicker-alt_0.9s_1]"
+                        style={{ animationDelay: `${i * 0.08}s` }}
+                      />
+                    ))}
                   </svg>
                 </Link>
               </StaggerItem>
             ))}
           </StaggerContainer>
         </div>
+        <div
+          className="relative overflow-hidden bg-white"
+          style={{ clipPath: "polygon(0% 0%, 100% 0%, 100% 100%)" }}
+        >
+          <CellularCanvas
+            cellSize={8}
+            background="#ffffff"
+            foreground="#0c7dfb"
+            speed={0.5}
+            preset={4}
+          />
+        </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative overflow-hidden mt-16">
-        <div className="absolute inset-0 -z-10">
-          <div className="absolute inset-0 bg-[#67b2b7]" />
-          <NetworkCanvas
-            nodeCount={50}
-            connectionDistance={140}
-            parallaxStrength={0.15}
-            repulseStrength={0.25}
-          />
-
-        </div>
-
-        <div className="mx-auto max-w-6xl px-6 py-24 text-center">
+      {/* CTA text */}
+      <section className="mt-16 bg-background">
+        <div className="mx-auto max-w-6xl px-6 py-16 text-center">
           <FadeIn>
-            <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-[#0c7dfb] sm:text-4xl">
               A growing field needs new voices
             </h2>
-            <p className="mx-auto mt-4 max-w-lg text-white/80">
+            <p className="mx-auto mt-4 max-w-lg text-[#0c7dfb]/75">
               Digital minds research is young, interdisciplinary, and moving
               fast. There has never been a better time to get involved.
             </p>
             <div className="mt-8">
               <Link
                 href="/pathways"
-                className="inline-flex h-11 items-center rounded-full bg-white px-6 text-sm font-medium text-[#0f766e] transition-all duration-300 hover:opacity-90 hover:scale-105"
+                className="inline-flex h-11 items-center rounded-full bg-[#0c7dfb] px-6 text-sm font-medium text-white transition-all duration-300 hover:opacity-90 hover:scale-105"
               >
                 Find Your Pathway
               </Link>
             </div>
           </FadeIn>
         </div>
+      </section>
+
+      {/* Footer animation strip */}
+      <section className="relative h-48 overflow-hidden bg-white">
+        <CellularCanvas
+          cellSize={8}
+          background="#ffffff"
+          foreground="#0c7dfb"
+          speed={0.5}
+          preset={2}
+        />
       </section>
     </>
   );
